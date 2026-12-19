@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: mediaportal
+  datasource:
+    url: jdbc:postgresql://localhost:5433/mediaportal_db
+    username: postgres
+    password: postgres
+    hikari:
+      connection-timeout: 5000
+      initialization-fail-timeout: 1
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
