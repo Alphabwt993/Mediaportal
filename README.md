@@ -25,15 +25,11 @@
 1. Откройте терминал в корне проекта.
 2. Соберите и запустите все сервисы (приложение, PostgreSQL, Redis):
 
-```
-bash
-
+```bash
 docker compose up --build -d
 ```
 3. Дождитесь старта приложения — в логах появится `Started MediaportalApplication`:
-```
-bash
-
+```bash
 docker compose logs -f app
 ```
 При первом запуске Flyway автоматически применит миграцию `V1__create_tables.sql` к пустой базе.
@@ -41,15 +37,11 @@ docker compose logs -f app
 ## 🛑 Остановка проекта
 Чтобы остановить контейнеры и очистить ресурсы, выполните:
 
-```
-bash
-
+```bash
 docker compose down
 ```
 Чтобы дополнительно удалить данные PostgreSQL/Redis (volume), используйте:
-```
-bash
-
+```bash
 docker compose down -v.
 ```
 ## 🔗 Адреса приложения
@@ -71,9 +63,7 @@ docker compose down -v.
 
 Выполните в терминале:
 
-```
-bash
-
+```bash
 ./gradlew test
 ```
 Тесты используют H2 и не требуют запущенных PostgreSQL/Redis.
@@ -86,9 +76,7 @@ bash
 ### 1. Cтатьи (Articles)
 **Создание:** Отправьте `POST /api/articles` с JSON:
 
-```
-json
-
+```json
 {
   "title": "Первая статья",
   "text": "Текст для проверки работы API",
@@ -104,9 +92,7 @@ json
 
 ### 2. Видео (Videos)
 **Создание:** Отправьте `POST /api/videos` с JSON:
-```
-json
-
+```json
 {
 "title": "Обзор проекта",
 "url": "https://example.com/video.mp4",
@@ -123,9 +109,7 @@ json
 
 **Создание:** Отправьте `POST /api/podcasts` с JSON (подкаст создается вместе с эпизодом):
 
-```
-json
-
+```json
 {
   "title": "Мой подкаст",
   "episodes": [
@@ -145,9 +129,7 @@ json
 **Удаление:** `DELETE /api/podcasts/{id}` (эпизоды удаляются каскадно).
 
 **Добавление эпизода в существующий подкаст:** Отправьте `POST /api/podcasts/{id}/episodes`:
-```
-json
-
+```json
 {
   "number": 2,
   "title": "Второй эпизод",
@@ -165,9 +147,7 @@ json
 * **Топ-10:** `GET /api/analytics/top` возвращает топ-10 материалов по просмотрам.
 
 * **Пример:** выполните несколько раз `GET /api/podcasts/{id}`, затем `GET /api/analytics/top`:
-```
-json
-
+```json
 [
   { "value": "podcast:2", "score": 5.0 }
 ]
