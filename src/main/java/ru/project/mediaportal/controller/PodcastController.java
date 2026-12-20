@@ -29,6 +29,13 @@ public class PodcastController {
         return new ResponseEntity<>(podcastService.create(request), HttpStatus.CREATED);
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<PodcastResponse> update(
+            @PathVariable Long id,
+            @Valid @RequestBody PodcastRequest request) {
+        return ResponseEntity.ok(podcastService.update(id, request));
+    }
+
     @PostMapping("/{id}/episodes")
     public ResponseEntity<EpisodeResponse> addEpisode(
             @PathVariable Long id,

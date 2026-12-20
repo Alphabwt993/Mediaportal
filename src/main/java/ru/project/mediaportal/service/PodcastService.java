@@ -84,6 +84,30 @@ public class PodcastService {
         );
     }
 
+    @Transactional
+    @CacheEvict(value = "podcasts", key = "#id")
+    public PodcastResponse update(Long id, PodcastRequest request) {
+        Podcast podcast = podcastRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Подкаст с ID " + id + " не найден"));
+
+        podcast.setTitle(request.title());
+
+        if (request.episodes() != null) {
+            podcast.getEpisodes().clear();
+            for (EpisodeRequest epReq : request.episodes()) {
+                Episode episode = new Episode();
+                episode.setNumber(epReq.number());
+                episode.setTitle(epReq.title());
+                episode.setAudioUrl(epReq.audioUrl());
+                episode.setDuration(epReq.duration());
+                podcast.addEpisode(episode);
+            }
+        }
+
+        Podcast saved = podcastRepository.saveAndFlush(podcast);
+        return mapToResponse(saved);
+    }
+
     private PodcastResponse mapToResponse(Podcast podcast) {
         List<EpisodeResponse> episodeResponses = podcast.getEpisodes().stream()
                 .map(ep -> new EpisodeResponse(
