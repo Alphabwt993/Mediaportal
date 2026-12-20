@@ -320,6 +320,54 @@
       "response": []
     },
     {
+      "name": "Add Episode to Podcast",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"number\": 2,\r\n  \"title\": \"Второй эпизод\",\r\n  \"audioUrl\": \"https://example.com/ep2.mp3\",\r\n  \"duration\": 900\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/podcasts/1/episodes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "podcasts", "1", "episodes"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Podcast",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Обновлённый подкаст\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/podcasts/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "podcasts", "1"]
+        }
+      },
+      "response": []
+    },
+    {
       "name": "Delete Podcast",
       "request": {
         "method": "DELETE",
@@ -336,6 +384,21 @@
             "podcasts",
             "1"
           ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Top Popular Content",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/analytics/top",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "analytics", "top"]
         }
       },
       "response": []
