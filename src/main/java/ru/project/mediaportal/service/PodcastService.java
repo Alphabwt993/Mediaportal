@@ -21,6 +21,7 @@ public class PodcastService {
     }
 
     @Transactional
+    @CacheEvict(value = "podcasts", allEntries = true)
     public PodcastResponse create(PodcastRequest request) {
         Podcast podcast = new Podcast();
         podcast.setTitle(request.title());
@@ -32,16 +33,16 @@ public class PodcastService {
                 episode.setTitle(epReq.title());
                 episode.setAudioUrl(epReq.audioUrl());
                 episode.setDuration(epReq.duration());
-                podcast.addEpisode(episode); // Связываем эпизод с подкастом
+                podcast.addEpisode(episode);
             }
         }
 
-        Podcast saved = podcastRepository.save(podcast);
+        Podcast saved = podcastRepository.saveAndFlush(podcast);
         return mapToResponse(saved);
     }
 
     @Transactional(readOnly = true)
-    @Cacheable(value = "articles", key = "#id")
+    @Cacheable(value = "podcasts", key = "#id")
     public PodcastResponse getById(Long id) {
         Podcast podcast = podcastRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Подкаст с ID " + id + " не найден"));
@@ -54,12 +55,33 @@ public class PodcastService {
     }
 
     @Transactional
-    @CacheEvict(value = "articles", key = "#id")
+    @CacheEvict(value = "podcasts", key = "#id")
     public void delete(Long id) {
         if (!podcastRepository.existsById(id)) {
             throw new ResourceNotFoundException("Подкаст с ID " + id + " не найден");
         }
         podcastRepository.deleteById(id);
+    }
+
+    @Transactional
+    @CacheEvict(value = "podcasts", key = "#podcastId")
+    public EpisodeResponse addEpisode(Long podcastId, EpisodeRequest request) {
+        Podcast podcast = podcastRepository.findById(podcastId)
+                .orElseThrow(() -> new ResourceNotFoundException("Подкаст с ID " + podcastId + " не найден"));
+
+        Episode episode = new Episode();
+        episode.setNumber(request.number());
+        episode.setTitle(request.title());
+        episode.setAudioUrl(request.audioUrl());
+        episode.setDuration(request.duration());
+        podcast.addEpisode(episode);
+
+        podcastRepository.saveAndFlush(podcast);
+
+        return new EpisodeResponse(
+                episode.getId(), episode.getNumber(), episode.getTitle(),
+                episode.getAudioUrl(), episode.getDuration()
+        );
     }
 
     private PodcastResponse mapToResponse(Podcast podcast) {

@@ -8,6 +8,8 @@ import ru.project.mediaportal.dto.PodcastRequest;
 import ru.project.mediaportal.dto.PodcastResponse;
 import ru.project.mediaportal.service.AnalyticsService;
 import ru.project.mediaportal.service.PodcastService;
+import ru.project.mediaportal.dto.EpisodeRequest;
+import ru.project.mediaportal.dto.EpisodeResponse;
 
 import java.util.List;
 
@@ -25,6 +27,13 @@ public class PodcastController {
     @PostMapping
     public ResponseEntity<PodcastResponse> create(@Valid @RequestBody PodcastRequest request) {
         return new ResponseEntity<>(podcastService.create(request), HttpStatus.CREATED);
+    }
+
+    @PostMapping("/{id}/episodes")
+    public ResponseEntity<EpisodeResponse> addEpisode(
+            @PathVariable Long id,
+            @Valid @RequestBody EpisodeRequest request) {
+        return new ResponseEntity<>(podcastService.addEpisode(id, request), HttpStatus.CREATED);
     }
 
     @GetMapping("/{id}")
